@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+use App\Models\Anggota;
+use App\Models\Petugas;
+use App\Models\KepalaPerpus;
+
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -45,5 +49,19 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+     public function anggota()
+    {
+        return $this->hasOne(Anggota::class);
+    }
+
+    public function petugas()
+    {
+        return $this->hasOne(Petugas::class);
+    }
+
+    public function kepala()
+    {
+        return $this->hasOne(KepalaPerpus::class);
     }
 }
